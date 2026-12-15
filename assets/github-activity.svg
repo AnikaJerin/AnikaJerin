@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="630" height="175" viewBox="0 0 630 175" role="img">
   <title>GitHub activity</title>
-  <desc>Contributions · 365 days: —, Commit contributions · 90 days: —, External PRs merged · 90 days: —. Awaiting first GitHub sync.</desc>
+  <desc>Contributions · 365 days: 192, Commit contributions · 90 days: 37, External PRs merged · 90 days: 0. Data through 2026-12-15 UTC.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #f4efff; }
     .muted { fill: #c0b5d7; font-size: 13px; }
@@ -8,8 +8,8 @@
   </style>
   <rect x=".5" y=".5" width="629" height="174" rx="17" fill="#171425" stroke="#4f4168"/>
   <text x="22" y="36" font-size="22" font-weight="700">GitHub activity</text>
-  <text x="22" y="57" class="muted">Awaiting first GitHub sync</text>
-  <text x="22" y="102" class="value">—</text><text x="22" y="123" class="muted">Contributions · 365 days</text><text x="205" y="102" class="value">—</text><text x="205" y="123" class="muted">Commit contributions · 90 days</text><text x="400" y="102" class="value">—</text><text x="400" y="123" class="muted">External PRs merged · 90 days</text>
+  <text x="22" y="57" class="muted">Data through 2026-12-15 UTC</text>
+  <text x="22" y="102" class="value">192</text><text x="22" y="123" class="muted">Contributions · 365 days</text><text x="205" y="102" class="value">37</text><text x="205" y="123" class="muted">Commit contributions · 90 days</text><text x="400" y="102" class="value">0</text><text x="400" y="123" class="muted">External PRs merged · 90 days</text>
   <path d="M22 137H608" stroke="#4f4168"/>
   <text x="22" y="158" font-size="13" fill="#c9b2ff">Explore activity →</text>
 </svg>
