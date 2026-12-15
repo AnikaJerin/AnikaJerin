@@ -18,10 +18,6 @@ I’m a software engineer with over five years of experience building enterprise
 🇫🇷 **Fun Fact: I'm Taking French Lessons** — *Prends le temps de vivre.* 🌻  
 <sub>**Take time to live.**</sub>
 
-### GitHub analytics
-
-![GitHub activity summary](assets/github-activity.svg)
-
 ### My engineering map
 
 <table width="100%">
