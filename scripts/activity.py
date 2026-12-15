@@ -8,24 +8,21 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 LOGIN = "AnikaJerin"
-PERIODS = (30, 90, 365)
-
-
 def collect(now):
     end = now.date()
     cutoff = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    ranges = []
-    fields = []
-    for period in PERIODS:
-        start = end - timedelta(days=period - 1)
-        ranges.append(start)
-        calendar = "contributionCalendar { weeks { contributionDays { date contributionCount } } }" if period == 365 else ""
-        fields.append(f'p{period}: contributionsCollection(from:"{start}T00:00:00Z", to:"{cutoff}") {{ totalCommitContributions {calendar} }}')
-    searches = [
-        f'p{period}: search(type: ISSUE, query:"is:pr is:merged is:public author:{LOGIN} -user:{LOGIN} merged:{start}..{end}") {{ issueCount }}'
-        for period, start in zip(PERIODS, ranges)
-    ]
-    query = f'{{ user(login:"{LOGIN}") {{ {" ".join(fields)} }} {" ".join(searches)} }}'
+    start_90 = end - timedelta(days=89)
+    start_365 = end - timedelta(days=364)
+    query = f'''{{
+      user(login: "{LOGIN}") {{
+        p90: contributionsCollection(from: "{start_90}T00:00:00Z", to: "{cutoff}") {{
+          totalCommitContributions
+        }}
+        p365: contributionsCollection(from: "{start_365}T00:00:00Z", to: "{cutoff}") {{
+          contributionCalendar {{ weeks {{ contributionDays {{ date contributionCount }} }} }}
+        }}
+      }}
+    }}'''
     request = Request(
         "https://api.github.com/graphql",
         data=json.dumps({"query": query}).encode(),
@@ -47,23 +44,23 @@ def collect(now):
         day["date"]: day["contributionCount"]
         for week in weeks
         for day in week["contributionDays"]
-        if ranges[-1].isoformat() <= day["date"] <= end.isoformat()
+        if start_365.isoformat() <= day["date"] <= end.isoformat()
     }
     if len(days) != 365:
         raise RuntimeError("GitHub returned an incomplete contribution calendar")
     return {
         "updated": now.isoformat(),
         "days": dict(sorted(days.items())),
-        "commits": {str(p): user[f"p{p}"]["totalCommitContributions"] for p in PERIODS},
-        "merged": {str(p): result[f"p{p}"]["issueCount"] for p in PERIODS},
+        "commits": user["p90"]["totalCommitContributions"],
+        "active_days": sum(count > 0 for day, count in days.items() if day >= start_90.isoformat()),
     }
 
 
 def make_card(data):
     metrics = (
         ("Contributions", "365 days", sum(data["days"].values()) if data else "—"),
-        ("Commit contributions", "90 days", data["commits"]["90"] if data else "—"),
-        ("External PRs merged", "90 days", data["merged"]["90"] if data else "—"),
+        ("Commit contributions", "90 days", data["commits"] if data else "—"),
+        ("Active days", "90 days", data["active_days"] if data else "—"),
     )
     updated = f'Data through {data["updated"][:10]} UTC' if data else "Awaiting first GitHub sync"
     labels = "".join(
