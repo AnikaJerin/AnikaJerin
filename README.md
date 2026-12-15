@@ -20,7 +20,7 @@ I’m a software engineer with over five years of experience building enterprise
 
 ### GitHub analytics
 
-[![GitHub activity summary and link to the interactive dashboard](assets/github-activity.svg)](https://anikajerin.github.io/AnikaJerin/)
+![GitHub activity summary](assets/github-activity.svg)
 
 ### My engineering map
 

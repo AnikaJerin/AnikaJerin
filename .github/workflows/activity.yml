@@ -14,14 +14,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Fetch profile metrics
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/activity.py
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
       - name: Update README card
         run: |
           git config user.name 'github-actions[bot]'
@@ -31,15 +28,3 @@ jobs:
             git commit -m 'Refresh GitHub activity card'
             git push
           fi
-  deploy:
-    needs: refresh
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@v4
-        id: publish

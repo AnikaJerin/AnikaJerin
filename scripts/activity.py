@@ -1,4 +1,4 @@
-"""Generate the dashboard data and README card from GitHub profile activity."""
+"""Generate the README card from GitHub profile activity."""
 
 import json
 import os
@@ -61,31 +61,30 @@ def collect(now):
 
 def make_card(data):
     metrics = (
-        ("Contributions · 365 days", sum(data["days"].values()) if data else "—"),
-        ("Commit contributions · 90 days", data["commits"]["90"] if data else "—"),
-        ("External PRs merged · 90 days", data["merged"]["90"] if data else "—"),
+        ("Contributions", "365 days", sum(data["days"].values()) if data else "—"),
+        ("Commit contributions", "90 days", data["commits"]["90"] if data else "—"),
+        ("External PRs merged", "90 days", data["merged"]["90"] if data else "—"),
     )
     updated = f'Data through {data["updated"][:10]} UTC' if data else "Awaiting first GitHub sync"
     labels = "".join(
-        f'<text x="{x}" y="102" class="value">{value:,}</text><text x="{x}" y="123" class="muted">{label}</text>'
-        if isinstance(value, int)
-        else f'<text x="{x}" y="102" class="value">{value}</text><text x="{x}" y="123" class="muted">{label}</text>'
-        for x, (label, value) in zip((22, 205, 400), metrics)
+        f'<text x="{x}" y="102" class="value">{format(value, ",") if isinstance(value, int) else value}</text>'
+        f'<text x="{x}" y="124" class="label">{label}</text>'
+        f'<text x="{x}" y="144" class="muted">Last {period}</text>'
+        for x, (label, period, value) in zip((22, 218, 414), metrics)
     )
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="630" height="175" viewBox="0 0 630 175" role="img">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="630" height="165" viewBox="0 0 630 165" role="img">
   <title>GitHub activity</title>
-  <desc>{", ".join(f"{label}: {value}" for label, value in metrics)}. {updated}.</desc>
+  <desc>{", ".join(f"{label} in the last {period}: {value}" for label, period, value in metrics)}. {updated}.</desc>
   <style>
     text {{ font-family: system-ui, sans-serif; fill: #f4efff; }}
     .muted {{ fill: #c0b5d7; font-size: 13px; }}
+    .label {{ font-size: 15px; }}
     .value {{ font-size: 29px; font-weight: 700; }}
   </style>
-  <rect x=".5" y=".5" width="629" height="174" rx="17" fill="#171425" stroke="#4f4168"/>
+  <rect x=".5" y=".5" width="629" height="164" rx="17" fill="#171425" stroke="#4f4168"/>
   <text x="22" y="36" font-size="22" font-weight="700">GitHub activity</text>
   <text x="22" y="57" class="muted">{updated}</text>
   {labels}
-  <path d="M22 137H608" stroke="#4f4168"/>
-  <text x="22" y="158" font-size="13" fill="#c9b2ff">Explore activity →</text>
 </svg>
 '''
 
@@ -94,5 +93,4 @@ if __name__ == "__main__":
     data = None
     if os.getenv("OFFLINE_PREVIEW") != "1":
         data = collect(datetime.now(timezone.utc).replace(microsecond=0))
-        (ROOT / "docs/activity.json").write_text(json.dumps(data) + "\n", encoding="utf-8")
     (ROOT / "assets/github-activity.svg").write_text(make_card(data), encoding="utf-8")
