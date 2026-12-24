@@ -9,19 +9,17 @@ I’m a software engineer with over five years of experience building enterprise
 <a href="https://anikajerin.github.io/anika-portfolio/"><img src="assets/portfolio.svg" alt="Portfolio" height="38" /></a>&nbsp; <a href="https://github.com/AnikaJerin?tab=repositories"><img src="assets/repositories.svg" alt="Repositories" height="38" /></a>&nbsp; <a href="https://www.linkedin.com/in/anika-jerin/"><img src="assets/linkedin.svg" alt="LinkedIn" height="38" /></a>
 
 </div>
+> [!IMPORTANT]
+> **Current Research Focus:**
+> <samp>
+    Currently conducting independent research in multimodal intelligence, spatial reasoning, and adaptive learning systems, with a focus on developing computationally efficient and context-aware AI.
+  </samp>
+  
 🌿 Beyond the Code
 
 📚 **Bookworm** — always somewhere between one more chapter and one more book.  
 🎨 **I paint** — when my brain needs a different kind of canvas.  
 🔭 **Curious by nature** — I love exploring ideas, learning unfamiliar things, and seeing where they lead.
-
-> [!IMPORTANT]
-> **Current Research Focus:**
-> <p align="center">
-  <samp>
-    Currently conducting independent research in multimodal intelligence, spatial reasoning, and adaptive learning systems, with a focus on developing computationally efficient and context-aware AI.
-  </samp>
-</p>
 
 🇫🇷 **Fun Fact: I'm Taking French Lessons** — *Prends le temps de vivre.* 🌻  
 <sub>**Take time to live.**</sub>
