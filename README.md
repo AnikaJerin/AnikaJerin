@@ -16,9 +16,8 @@ I’m a software engineer with over five years of experience building enterprise
 🔭 **Curious by nature** — I love exploring ideas, learning unfamiliar things, and seeing where they lead.
 
 > [!IMPORTANT]
-> **Current Research Focus**
->
-<p align="center">
+> **Current Research Focus:**
+> <p align="center">
   <samp>
     Currently conducting independent research in multimodal intelligence, spatial reasoning, and adaptive learning systems, with a focus on developing computationally efficient and context-aware AI.
   </samp>
