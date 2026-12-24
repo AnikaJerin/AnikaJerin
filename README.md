@@ -18,7 +18,11 @@ I’m a software engineer with over five years of experience building enterprise
 > [!IMPORTANT]
 > **Current Research Focus**
 >
-> Currently conducting independent research in multimodal intelligence, spatial reasoning, and adaptive learning systems, with a focus on developing computationally efficient and context-aware AI.
+<p align="center">
+  <samp>
+    Currently conducting independent research in multimodal intelligence, spatial reasoning, and adaptive learning systems, with a focus on developing computationally efficient and context-aware AI.
+  </samp>
+</p>
 
 🇫🇷 **Fun Fact: I'm Taking French Lessons** — *Prends le temps de vivre.* 🌻  
 <sub>**Take time to live.**</sub>
