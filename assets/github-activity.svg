@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="630" height="165" viewBox="0 0 630 165" role="img">
   <title>GitHub activity</title>
-  <desc>Contributions in the last 365 days: 263, Commit contributions in the last 90 days: 78, Active days in the last 90 days: 45. Data through 2026-12-24 UTC.</desc>
+  <desc>Contributions in the last 365 days: 263, Commit contributions in the last 90 days: 78, Active days in the last 90 days: 45. Data through 2026-12-25 UTC.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #f4efff; }
     .muted { fill: #c0b5d7; font-size: 13px; }
@@ -9,6 +9,6 @@
   </style>
   <rect x=".5" y=".5" width="629" height="164" rx="17" fill="#171425" stroke="#4f4168"/>
   <text x="22" y="36" font-size="22" font-weight="700">GitHub activity</text>
-  <text x="22" y="57" class="muted">Data through 2026-12-24 UTC</text>
+  <text x="22" y="57" class="muted">Data through 2026-12-25 UTC</text>
   <text x="22" y="102" class="value">263</text><text x="22" y="124" class="label">Contributions</text><text x="22" y="144" class="muted">Last 365 days</text><text x="218" y="102" class="value">78</text><text x="218" y="124" class="label">Commit contributions</text><text x="218" y="144" class="muted">Last 90 days</text><text x="414" y="102" class="value">45</text><text x="414" y="124" class="label">Active days</text><text x="414" y="144" class="muted">Last 90 days</text>
 </svg>
